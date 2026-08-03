@@ -24,7 +24,7 @@ const projects = [
     title: 'AgriSense',
     description: 'Data-driven crop recommendation engine helping farmers select optimal crops using soil composition, rainfall, and climate data.',
     tech: ['JavaScript', 'Supabase', 'PostgreSQL'],
-    repoLink: 'https://github.com/puyeto/AgriAssist',
+    repoLink: 'https://github.com/29-codeee/AgriSense',
     demoLink: 'https://agri-sense-2odi.vercel.app/',
     icon: '🌾',
     accent: 'from-lime-500/30 to-amber-500/20',
@@ -33,7 +33,7 @@ const projects = [
     title: 'ZenAI',
     description: 'AI-powered pose tracking and wellness habit coach—runner-up at the 24-hour Navotthana AIML Hackathon for accessible wellness design.',
     tech: ['React', 'MediaPipe Pose', 'AI/ML'],
-    repoLink: 'https://github.com/29-codeee/yoga_guider',
+    repoLink: 'https://github.com/29-codeee/ZenAI',
     demoLink: 'https://yogaguiderr.vercel.app/',
     icon: '🧘',
     accent: 'from-violet-500/30 to-fuchsia-500/20',
@@ -51,12 +51,12 @@ const dockItems = [
   { label: 'What I Do', icon: '⚡', href: '#services' },
   { label: 'Skills', icon: '🧠', href: '#skills' },
   { label: 'Contact', icon: '📬', href: '#contact' },
-  { label: 'GitHub', icon: '🐙', href: 'https://github.com/29-codeee/29-codeee' },
+  { label: 'GitHub', icon: '🐙', href: 'https://github.com/29-codeee' },
   { label: 'LinkedIn', icon: '💼', href: 'https://www.linkedin.com/in/shreya-t-502291334/' },
 ];
 
 const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/29-codeee/29-codeee' },
+  { label: 'GitHub', href: 'https://github.com/29-codeee' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shreya-t-502291334/' },
 ];
 
@@ -317,7 +317,7 @@ export default function App() {
         <div className="footer-inner">
           <p>© {new Date().getFullYear()} Shreya T · Crafted with React & care.</p>
           <div className="footer-links">
-            <a href="https://github.com/29-codeee/29-codeee" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/29-codeee" target="_blank" rel="noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/shreya-t-502291334/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </div>
