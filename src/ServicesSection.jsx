@@ -27,8 +27,8 @@ const services = [
     number: '03',
     title: ['Native Android &', 'Offline-First Apps'],
     description:
-      'Engineering Kotlin and Jetpack Compose Android apps for real-world constraints—featuring Bluetooth LE multi-hop mesh networking, E2E encrypted messaging, offline voice calls, and P2P file sharing.',
-    tags: ['Kotlin · Jetpack Compose', 'BLE Multi-Hop Mesh', 'AES-256-GCM · Room DB'],
+      'Engineering Kotlin and Jetpack Compose Android apps for real-world constraints—featuring Bluetooth LE multi-hop mesh networking, E2E encrypted direct & private group chats, offline voice calls, and P2P file sharing.',
+    tags: ['Kotlin · Jetpack Compose', 'BLE Multi-Hop Mesh', 'ECDH · AES-256-GCM · Room DB'],
     modifier: 'service-card--three',
     icon: '📱',
     glyphs: ['📡', '🔐', '🎙️'],

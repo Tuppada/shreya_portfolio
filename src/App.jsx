@@ -15,8 +15,8 @@ const projects = [
   {
     title: 'JSS BitChat',
     type: 'Android App',
-    description: 'Offline-first Android Bluetooth LE mesh app featuring end-to-end encrypted multi-hop chat, live Bluetooth voice calling, campus announcements, study notes, and P2P file transfers with zero internet.',
-    tech: ['Kotlin', 'Jetpack Compose', 'BLE Mesh', 'AES-256-GCM', 'Room DB'],
+    description: 'Offline-first Android Bluetooth LE mesh app & companion web server featuring blind-relay E2EE multi-hop direct and private group chats with member management, live BLE voice calling, campus announcements, study notes, and P2P file transfers.',
+    tech: ['Kotlin', 'Jetpack Compose', 'BLE Mesh', 'ECDH + AES-256-GCM', 'Room DB', 'Node.js'],
     repoLink: 'https://github.com/29-codeee/JSS-Bitchat',
     demoLink: null,
     icon: '📡',
@@ -72,7 +72,7 @@ const projectFilters = [
 
 const skills = [
   { category: 'Languages', items: ['Java', 'Kotlin', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SQL'], icon: '🔤' },
-  { category: 'Tools & Frameworks', items: ['React', 'Next.js', 'Fastify', 'Spring Boot', 'Jetpack Compose', 'PostgreSQL', 'Supabase', 'MySQL', 'Docker', 'Tailwind CSS', 'Gemini & Claude API', 'Git & GitHub', 'Android Studio', 'VS Code', 'Cursor'], icon: '🛠️' },
+  { category: 'Tools & Frameworks', items: ['React', 'Next.js', 'Node.js', 'Fastify', 'Spring Boot', 'Jetpack Compose', 'PostgreSQL', 'Supabase', 'MySQL', 'Docker', 'Tailwind CSS', 'Gemini & Claude API', 'Git & GitHub', 'Android Studio', 'VS Code', 'Cursor'], icon: '🛠️' },
 ];
 
 const dockItems = [
