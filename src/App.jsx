@@ -3,7 +3,28 @@ import ServicesSection from './ServicesSection';
 
 const projects = [
   {
+    title: 'BookGuard',
+    type: 'Website',
+    description: 'Distributed transaction integrity & AI travel orchestration platform guaranteeing zero double-bookings across flights, hotels, and transit via Saga rollbacks, PostgreSQL row locks, and SHA-256 idempotency.',
+    tech: ['TypeScript', 'React', 'Fastify', 'PostgreSQL', 'AI Agents'],
+    repoLink: 'https://github.com/29-codeee/BookGuard',
+    demoLink: 'https://book-guard-2exm.vercel.app/',
+    icon: '🛡️',
+    accent: 'from-sky-500/30 to-cyan-500/20',
+  },
+  {
+    title: 'JSS BitChat',
+    type: 'Android App',
+    description: 'Offline-first Android Bluetooth LE mesh app featuring end-to-end encrypted multi-hop chat, live Bluetooth voice calling, campus announcements, study notes, and P2P file transfers with zero internet.',
+    tech: ['Kotlin', 'Jetpack Compose', 'BLE Mesh', 'AES-256-GCM', 'Room DB'],
+    repoLink: 'https://github.com/29-codeee/JSS-Bitchat',
+    demoLink: null,
+    icon: '📡',
+    accent: 'from-indigo-500/30 to-blue-500/20',
+  },
+  {
     title: 'HaemoLink',
+    type: 'Website',
     description: 'Emergency blood coordination platform with Dijkstra routing, ABO/Rh compatibility engine, and hospital logistics orchestration.',
     tech: ['Java 17', 'Spring Boot 3', 'React 19', 'MySQL'],
     repoLink: 'https://github.com/29-codeee/HaemoLink',
@@ -13,6 +34,7 @@ const projects = [
   },
   {
     title: 'MediScan AI',
+    type: 'Website',
     description: 'AI-assisted clinical interface interpreting medical prescriptions via Gemini API with structured output and natural language guidance.',
     tech: ['Gemini API', 'React', 'Next.js'],
     repoLink: 'https://github.com/29-codeee/mediscan-2025',
@@ -22,6 +44,7 @@ const projects = [
   },
   {
     title: 'AgriSense',
+    type: 'Website',
     description: 'Data-driven crop recommendation engine helping farmers select optimal crops using soil composition, rainfall, and climate data.',
     tech: ['JavaScript', 'Supabase', 'PostgreSQL'],
     repoLink: 'https://github.com/29-codeee/AgriSense',
@@ -31,6 +54,7 @@ const projects = [
   },
   {
     title: 'ZenAI',
+    type: 'Website',
     description: 'AI-powered pose tracking and wellness habit coach—runner-up at the 24-hour Navotthana AIML Hackathon for accessible wellness design.',
     tech: ['React', 'MediaPipe Pose', 'AI/ML'],
     repoLink: 'https://github.com/29-codeee/ZenAI',
@@ -40,9 +64,15 @@ const projects = [
   },
 ];
 
+const projectFilters = [
+  { id: 'all', label: 'All' },
+  { id: 'Website', label: 'Websites' },
+  { id: 'Android App', label: 'Apps' },
+];
+
 const skills = [
-  { category: 'Languages', items: ['Java', 'JavaScript', 'HTML5', 'CSS3', 'SQL'], icon: '🔤' },
-  { category: 'Tools & Frameworks', items: ['VS Code', 'Cursor', 'React', 'Supabase', 'MySQL', 'Tailwind CSS', 'Git & GitHub', 'Gemini API'], icon: '🛠️' },
+  { category: 'Languages', items: ['Java', 'Kotlin', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SQL'], icon: '🔤' },
+  { category: 'Tools & Frameworks', items: ['React', 'Next.js', 'Fastify', 'Spring Boot', 'Jetpack Compose', 'PostgreSQL', 'Supabase', 'MySQL', 'Docker', 'Tailwind CSS', 'Gemini & Claude API', 'Git & GitHub', 'Android Studio', 'VS Code', 'Cursor'], icon: '🛠️' },
 ];
 
 const dockItems = [
@@ -117,24 +147,34 @@ function TiltDockItem({ item }) {
   );
 }
 
-function ProjectCard({ title, description, tech, repoLink, demoLink, icon, accent }) {
+function ProjectCard({ title, type, description, tech, repoLink, demoLink, icon, accent }) {
+  const isApp = type === 'Android App';
   return (
     <article className={`card card-flat bg-gradient-to-br ${accent}`}>
-      <div className="card-header">
-        <div className="card-title-group">
-          {icon && <span className="card-icon">{icon}</span>}
-          <h3>{title}</h3>
+      <div>
+        <div className="card-header">
+          <div className="card-title-group">
+            {icon && <span className="card-icon">{icon}</span>}
+            <div className="card-title-stack">
+              <h3>{title}</h3>
+              {type && (
+                <span className={`project-type-badge ${isApp ? 'project-type-badge--app' : 'project-type-badge--web'}`}>
+                  {type}
+                </span>
+              )}
+            </div>
+          </div>
+          <div className="card-links">
+            {repoLink && repoLink !== '#' && (
+              <a href={repoLink} target="_blank" rel="noreferrer">GitHub</a>
+            )}
+            {demoLink && (
+              <a href={demoLink} target="_blank" rel="noreferrer">Live</a>
+            )}
+          </div>
         </div>
-        <div className="card-links">
-          {repoLink && repoLink !== '#' && (
-            <a href={repoLink} target="_blank" rel="noreferrer">GitHub</a>
-          )}
-          {demoLink && (
-            <a href={demoLink} target="_blank" rel="noreferrer">Demo</a>
-          )}
-        </div>
+        <p className="card-description">{description}</p>
       </div>
-      <p className="card-description">{description}</p>
       <div className="tags">
         {tech.map((tag) => (
           <span key={tag}>{tag}</span>
@@ -154,7 +194,13 @@ function FloatingShape({ className, style, children }) {
 
 export default function App() {
   const [theme, setTheme] = useState('dark');
+  const [activeFilter, setActiveFilter] = useState('all');
   const contactEmail = 'shreyat2936@gmail.com';
+
+  const visibleProjects =
+    activeFilter === 'all'
+      ? projects
+      : projects.filter((project) => project.type === activeFilter);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -166,7 +212,7 @@ export default function App() {
     <div className="page-shell">
       <header className="topbar">
         <div>
-          <p className="eyebrow">AI Product Builder · Full-Stack Developer</p>
+          <p className="eyebrow">AI Product Builder · Full-Stack &amp; Android Developer</p>
           <h1>Shreya T</h1>
         </div>
         <button
@@ -210,7 +256,7 @@ export default function App() {
             <p className="overline">2nd-year ISE student · JSS Academy of Technical Education, Bengaluru</p>
             <h2>Engineering products with intent. Shipping them with speed.</h2>
             <p className="intro">
-              I build thoughtful web and AI products that balance technical rigor with clear product vision. My focus spans AI/ML, full-stack development, data structures, and product-led thinking.
+              I build thoughtful web, mobile, and AI products that balance technical rigor with clear product vision. My focus spans AI/ML, full-stack &amp; Android development, distributed systems, and product-led thinking.
             </p>
             <div className="hero-actions">
               <a href="#projects" className="button">Explore projects</a>
@@ -236,15 +282,15 @@ export default function App() {
           <h2>About</h2>
           <p>
             I'm currently in my second year of Information Science Engineering at JSS Academy of Technical Education, Bengaluru.
-            I enjoy building thoughtful web experiences, solving algorithmic challenges, and exploring AI/ML products that solve real user problems.
+            I enjoy building full-stack web platforms, offline-first Android apps, solving algorithmic challenges, and shipping AI/ML products that solve real user problems.
           </p>
           <div className="about-grid">
             <div className="stack-card stack-card--1">
               <h3>Focus areas</h3>
               <ul>
-                <li>AI/ML research & applied prototyping</li>
-                <li>Full-stack web development</li>
-                <li>Data structures & algorithms</li>
+                <li>AI/ML research &amp; applied prototyping</li>
+                <li>Full-stack web &amp; Android development</li>
+                <li>Distributed systems, data structures &amp; algorithms</li>
               </ul>
             </div>
             <div className="stack-card stack-card--2">
@@ -257,12 +303,36 @@ export default function App() {
         </section>
 
         <section id="projects" className="section-card">
-          <div className="section-header">
-            <h2>Projects</h2>
-            <p>Selected work demonstrating technical execution, product thinking, and shipping discipline.</p>
+          <div className="section-header section-header--split">
+            <div>
+              <h2>Projects</h2>
+              <p>Selected websites and apps demonstrating technical execution, product thinking, and shipping discipline.</p>
+            </div>
+            <div className="project-filters" role="tablist" aria-label="Filter projects by platform">
+              {projectFilters.map((filter) => {
+                const count =
+                  filter.id === 'all'
+                    ? projects.length
+                    : projects.filter((p) => p.type === filter.id).length;
+                const isActive = activeFilter === filter.id;
+                return (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`project-filter-btn ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setActiveFilter(filter.id)}
+                  >
+                    <span>{filter.label}</span>
+                    <span className="project-filter-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
           <div className="project-grid">
-            {projects.map((project) => (
+            {visibleProjects.map((project) => (
               <ProjectCard key={project.title} {...project} />
             ))}
           </div>
